@@ -1,4 +1,4 @@
-name: Update events from calendar
+name: Update events from Hochneun website
 
 on:
   schedule:
@@ -21,12 +21,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Run tests
+        run: npm test
 
-      - name: Fetch events from calendar and regenerate index.html
+      - name: Fetch events from hochneun.ch and regenerate index.html
         run: npm run update
 
       - name: Commit and push changes
@@ -34,5 +33,5 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add events.json index.html
-          git diff --staged --quiet || git commit -m "chore: sync Qigong events from calendar"
+          git diff --staged --quiet || git commit -m "chore: sync Qigong events from hochneun.ch"
           git push

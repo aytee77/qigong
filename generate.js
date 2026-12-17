@@ -1,31 +1,12 @@
 const fs = require('fs');
 const path = require('path');
+const { formatDate, formatTime } = require('./lib/format');
 
 const eventsFile = path.join(__dirname, 'events.json');
 const indexFile = path.join(__dirname, 'index.html');
 
 // Read events.json
 const events = JSON.parse(fs.readFileSync(eventsFile, 'utf8'));
-
-// Helper function to format date for display (e.g., "11.09.2026")
-function formatDate(isoString) {
-    const date = new Date(isoString);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    return `${day}.${month}.${year}`;
-}
-
-// Helper function to format time range for display (e.g., "07:30-08:15" or "07:30-8:15")
-function formatTime(startIso, endIso) {
-    const startDate = new Date(startIso);
-    const endDate = new Date(endIso);
-    const startHour = String(startDate.getHours()).padStart(2, '0');
-    const startMin = String(startDate.getMinutes()).padStart(2, '0');
-    const endHour = String(endDate.getHours()).padStart(2, '0');
-    const endMin = String(endDate.getMinutes()).padStart(2, '0');
-    return `${startHour}:${startMin}-${endHour}:${endMin}`;
-}
 
 // 1. Generate Schema.org JSON-LD
 const schemaData = {
